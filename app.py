@@ -15,8 +15,8 @@ st.write("This dashboard provides insights into NYC yellow taxi trips for Januar
 
 tab_overview, tab_charts = st.tabs(["Overview", "Charts"])
 
-CLEANED_PATH = "data/processed/cleaned_taxi.parquet"
-ZONES_PATH = "data/processed/zones.parquet"
+CLEANED_PATH = "https://huggingface.co/datasets/Denelle/streamlit-data/resolve/main/cleaned_taxi.parquet"
+ZONES_PATH = "https://huggingface.co/datasets/Denelle/streamlit-data/resolve/main/zones.parquet"
 
 PAYMENT_TYPE_LABELS = {
     1 : "Credit card",
