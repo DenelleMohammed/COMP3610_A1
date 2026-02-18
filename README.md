@@ -14,7 +14,7 @@ This project performs a comprehensive analysis of NYC Yellow Taxi trip data from
 - **Feature Engineering:** Derived columns including trip duration, speed, hour of day, and day of week
 - **SQL Analysis:** 5 analytical queries using DuckDB to answer key business questions
 - **Visualizations:** 5 interactive charts (bar, line, histogram, heatmap) built with Plotly
-- **Interactive Dashboard:** Streamlit app for exploring taxi metrics and filtering by zone/time
+- **Interactive Dashboard:** Streamlit app with lazy loading and real-time filtering for exploring taxi metrics by zone/time/date/payment type
 
 ## Project Structure
 
@@ -113,11 +113,25 @@ The notebook is organized into 3 main parts:
 ```bash
 streamlit run app.py
 ```
+**Link to access dashboard: https://app-dashboard-5d3t6xjxl5xukitdij79hg.streamlit.app/**
+The dashboard opens in your browser with a two-tab interface:
 
-The dashboard opens in your browser (usually http://localhost:8501) and provides:
+**Overview Tab:**
 - Summary metrics and KPIs
-- Interactive filtering by pickup zone and hour range
-- All 5 visualizations with real-time updates based on filters
+- Interactive filtering by date range, pickup hour, and payment type
+- Lazy-loaded dataset with real-time filtering
+
+**Charts Tab:**
+- Top 10 pickup zones (bar chart)
+- Average fare by hour (line chart)
+- Trip distance distribution (histogram)
+- Payment type breakdown (bar chart)
+- Trip volume heatmap (day × hour)
+
+**Performance Optimization:**
+- Lazy loading with `polars.scan_parquet()` prevents loading the entire dataset into memory
+- Filters are applied to the full dataset (~2.87M rows), then only the filtered results (~300K row maximum) are processed for visualizations
+- This approach enables smooth, responsive filtering even on systems with limited RAM
 
 ## Data Processing Summary
 
@@ -181,9 +195,10 @@ streamlit run app.py
 
 ### Issue: Memory errors with large dataset
 
-**Solution:** The dataset is ~3M rows but should run on systems with 4GB+ RAM. If issues persist:
-- Close other applications
-- Consider filtering to a subset in the notebook (e.g., first week of data)
+**Solution:** The app uses lazy loading to efficiently handle the ~2.87M row dataset. Filtered subsets are capped at 300,000 rows for stability on Streamlit Cloud. For local systems with 4GB+ RAM, the full filtered dataset will process without issues. If problems persist:
+- Click "Load data" button to initialize lazy loading
+- Use sidebar filters to narrow your query before visualizations load
+- Close other applications to free up memory
 
 ## Files Description
 
@@ -201,9 +216,9 @@ streamlit run app.py
 
 ## AI Tools Used
 
-- ChatGPT for code debugging and optimization
+- ChatGPT for code and deployment issue debugging
 
 ---
 
-**Last Updated:** February 16, 2026  
+**Last Updated:** February 17, 2026  
 **Status:** Complete
